@@ -5,6 +5,7 @@
 int
 main(void)
 {
+  printf("halt: shutting down...\n");
   halt();
   printf("should not reach here\n");
   exit(0);
