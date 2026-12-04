@@ -4,7 +4,7 @@
 #include "riscv.h"
 #include "spinlock.h"
 #include "proc.h"
-#include "syscall.h"
+#include "sysnum.h"
 #include "defs.h"
 
 // Fetch the uint64 at addr from the current process.
@@ -103,7 +103,7 @@ extern uint64 sys_mkdir(void);
 extern uint64 sys_close(void);
 extern uint64 sys_getcpuid(void);
 
-// An array mapping syscall numbers from syscall.h
+// An array mapping syscall numbers from sysnum.h
 // to the function that handles the system call.
 static uint64 (*syscalls[])(void) = {
 [SYS_fork]    sys_fork,

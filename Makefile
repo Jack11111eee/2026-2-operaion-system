@@ -34,6 +34,7 @@ OBJS = \
 
 OBJS_KCSAN = \
   $K/start.o \
+  $K/sbi.o \
   $K/console.o \
   $K/printf.o \
   $K/uart.o \
@@ -199,6 +200,7 @@ UPROGS=\
 	$U/_sixfive\
 	$U/_find\
 	$U/_getcpuid\
+	$U/_halt\
 
 
 

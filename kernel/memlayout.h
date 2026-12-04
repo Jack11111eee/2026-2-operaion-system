@@ -21,6 +21,9 @@
 #define UART0 0x10000000L
 #define UART0_IRQ 10
 
+// qemu virt test device (SiFive Test Finisher); write 0x5555 to power off
+#define TEST_DEVICE 0x100000L
+
 // virtio mmio interface
 #define VIRTIO0 0x10001000
 #define VIRTIO0_IRQ 1
