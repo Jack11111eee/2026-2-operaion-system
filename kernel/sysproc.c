@@ -111,3 +111,10 @@ sys_getcpuid(void)
 {
     return cpuid();
 }
+
+uint64
+sys_halt(void)
+{
+  sbi_shutdown();
+  return 0;
+}
