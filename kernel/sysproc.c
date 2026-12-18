@@ -105,3 +105,24 @@ sys_uptime(void)
   release(&tickslock);
   return xticks;
 }
+
+uint64
+sys_interpose(void)
+{
+  int mask;
+  char path[MAXPATH];
+
+  argint(0, &mask);
+  if(argstr(1, path, MAXPATH) < 0)
+    return -1;
+
+  struct proc *p = myproc();
+  p->interpose_mask = mask;
+  // 路径参数为 "-" 时表示不启用路径白名单
+  if(strncmp(path, "-", MAXPATH) == 0) {
+    p->interpose_path[0] = '\0';
+  } else {
+    safestrcpy(p->interpose_path, path, MAXPATH);
+  }
+  return 0;
+}

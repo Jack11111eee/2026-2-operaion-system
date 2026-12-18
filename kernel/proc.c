@@ -122,6 +122,9 @@ allocproc(void)
   return 0;
 
 found:
+  p->interpose_mask = 0;
+  p->interpose_path[0] = '\0';
+
   p->pid = allocpid();
   p->state = USED;
 
@@ -155,6 +158,8 @@ found:
 static void
 freeproc(struct proc *p)
 {
+  p->interpose_mask = 0;
+  p->interpose_path[0] = '\0';
   if(p->trapframe)
     kfree((void*)p->trapframe);
   p->trapframe = 0;
@@ -286,6 +291,9 @@ kfork(void)
   np->cwd = idup(p->cwd);
 
   safestrcpy(np->name, p->name, sizeof(p->name));
+  
+  np->interpose_mask = p->interpose_mask;
+  safestrcpy(np->interpose_path, p->interpose_path, MAXPATH);
 
   pid = np->pid;
 
