@@ -443,6 +443,9 @@ scheduler(void)
         // before jumping back to us.
         p->state = RUNNING;
         c->proc = p;
+        if(strncmp(p->name, "proctest", 8) == 0)
+          printf("CPU %d: switching to process %d (name: %s) [ticks=%d]\n",
+                 cpuid(), p->pid, p->name, ticks);
         swtch(&c->context, &p->context);
 
         // Process is done running for now.
@@ -493,6 +496,9 @@ yield(void)
   struct proc *p = myproc();
   acquire(&p->lock);
   p->state = RUNNABLE;
+  if(strncmp(p->name, "proctest", 8) == 0)
+    printf("Process %d (name: %s) yielding CPU [ticks=%d]\n",
+           p->pid, p->name, ticks);
   sched();
   release(&p->lock);
 }

@@ -201,6 +201,7 @@ UPROGS=\
 	$U/_find\
 	$U/_getcpuid\
 	$U/_halt\
+	$U/_proctest\
 
 
 
